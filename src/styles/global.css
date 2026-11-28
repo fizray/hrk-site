@@ -1,10 +1,10 @@
 :root {
+  color-scheme: light;
   --bg: #faf9f6;
   --bg-subtle: #f1efe9;
   --text: #222220;
   --text-muted: #68665f;
   --border: #e4e1d8;
-  --accent: #222220;
   --pill-bg: #efede6;
   --pill-border: #dcd8cc;
   --code-bg: #f1efe9;
@@ -12,12 +12,12 @@
 }
 
 html.dark {
+  color-scheme: dark;
   --bg: #171716;
   --bg-subtle: #20201e;
   --text: #e6e4dd;
   --text-muted: #b2afa6;
   --border: #2c2b28;
-  --accent: #e6e4dd;
   --pill-bg: #222220;
   --pill-border: #33322e;
   --code-bg: #20201e;
@@ -49,7 +49,6 @@ main {
   margin: 0 auto;
 }
 
-/* Typography */
 h1,
 h2,
 h3 {
@@ -80,7 +79,6 @@ p:last-child {
   margin-bottom: 0;
 }
 
-/* Links */
 a {
   color: inherit;
   text-decoration: underline;
@@ -94,14 +92,24 @@ a:hover {
   text-decoration-color: var(--text);
 }
 
-/* Dividers */
+a:focus-visible,
+button:focus-visible,
+.prose pre:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.pill-btn:focus-visible {
+  border-radius: 999px;
+}
+
 hr {
   border: 0;
   border-top: 1px solid var(--border);
   margin: 2.25rem 0;
 }
 
-/* Header */
 .site-header {
   display: flex;
   align-items: center;
@@ -182,7 +190,6 @@ hr {
   color: var(--text);
 }
 
-/* Inline pill tags */
 .tag {
   display: inline-block;
   padding: 0.06rem 0.42rem;
@@ -204,7 +211,6 @@ hr {
   color: var(--text-muted);
 }
 
-/* Selected Works */
 .works-list {
   display: flex;
   flex-direction: column;
@@ -249,7 +255,6 @@ hr {
   margin-bottom: 0;
 }
 
-/* Writing index */
 .writing-years {
   display: flex;
   flex-direction: column;
@@ -294,7 +299,6 @@ hr {
   white-space: nowrap;
 }
 
-/* Now list */
 .now-list {
   margin: 0;
   padding-left: 1.15rem;
@@ -308,7 +312,6 @@ hr {
   margin-bottom: 0;
 }
 
-/* Footer */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -325,12 +328,23 @@ hr {
   gap: 1rem;
 }
 
-/* Article page */
+.page-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
 .back-link {
   display: inline-block;
   font-size: 0.88rem;
   color: var(--text-muted);
   margin-bottom: 1.75rem;
+}
+
+.page-nav .back-link {
+  margin-bottom: 0;
 }
 
 .article-header {
@@ -409,6 +423,10 @@ hr {
   background: transparent;
   padding: 0;
   font-size: inherit;
+}
+
+.astro-code {
+  background-color: var(--code-bg) !important;
 }
 
 html.dark .astro-code,

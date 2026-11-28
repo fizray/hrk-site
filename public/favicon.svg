@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    rect {
+      fill: #efede6;
+      stroke: #dcd8cc;
+    }
+    text {
+      fill: #222220;
+    }
+    @media (prefers-color-scheme: dark) {
+      rect {
+        fill: #222220;
+        stroke: #33322e;
+      }
+      text {
+        fill: #e6e4dd;
+      }
+    }
+  </style>
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke-width="2" />
+  <text
+    x="32"
+    y="33"
+    text-anchor="middle"
+    dominant-baseline="central"
+    font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
+    font-size="26"
+    font-weight="600"
+    letter-spacing="-1"
+  >HR</text>
+</svg>

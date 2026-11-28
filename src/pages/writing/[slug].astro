@@ -1,9 +1,15 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
+import PageNav from '../../components/PageNav.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  formatUtcDate,
+  getPublishedWriting,
+  toHtmlLang,
+} from '../../lib/writing';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('writing', ({ data }) => !data.draft);
+  const posts = await getPublishedWriting();
   return posts.map((post) => ({
     params: { slug: post.id },
     props: { post },
@@ -13,15 +19,17 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content } = await render(post);
 
-const formattedDate = post.data.date.toLocaleDateString('en-US', {
-  year: 'numeric',
-  month: 'short',
-  day: '2-digit',
-});
+const formattedDate = formatUtcDate(post.data.date, 'full');
 ---
 
-<BaseLayout title={`${post.data.title} — Hafiz Rayan`} description={post.data.summary}>
-  <a class="back-link" href="/">← back</a>
+<BaseLayout
+  title={`${post.data.title} — Hafiz Rayan`}
+  description={post.data.summary}
+  lang={toHtmlLang(post.data.lang)}
+  ogType="article"
+  publishedTime={post.data.date}
+>
+  <PageNav />
 
   <article>
     <header class="article-header">

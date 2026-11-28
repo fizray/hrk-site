@@ -1,9 +1,15 @@
 ---
+import PageNav from '../components/PageNav.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="404 — Hafiz Rayan" description="Page not found.">
-  <a class="back-link" href="/">← back</a>
+<BaseLayout
+  title="404 — Hafiz Rayan"
+  description="Page not found."
+  canonical={false}
+  noindex={true}
+>
+  <PageNav />
 
   <header class="article-header">
     <h1 class="article-title">404</h1>

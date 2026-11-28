@@ -1,13 +1,17 @@
 ---
-import { getCollection } from 'astro:content';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  formatUtcDate,
+  getPublishedWriting,
+  getUtcYear,
+  writingPath,
+} from '../lib/writing';
 
-const allPosts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-);
+const allPosts = await getPublishedWriting();
 
 const postsByYear = allPosts.reduce<Record<number, typeof allPosts>>((acc, post) => {
-  const year = post.data.date.getFullYear();
+  const year = getUtcYear(post.data.date);
   acc[year] ??= [];
   acc[year].push(post);
   return acc;
@@ -16,9 +20,6 @@ const postsByYear = allPosts.reduce<Record<number, typeof allPosts>>((acc, post)
 const years = Object.keys(postsByYear)
   .map(Number)
   .sort((a, b) => b - a);
-
-const formatShortDate = (date: Date) =>
-  date.toLocaleDateString('en-US', { month: 'short', day: '2-digit' });
 
 const works = [
   {
@@ -34,7 +35,7 @@ const works = [
   },
   {
     name: 'Lunara Development',
-    url: 'https://github.com/fizray',
+    url: null,
     meta: '2025–2026 · Co-founder & Lead',
     summary:
       'Small engineering team building production client web apps from scratch.',
@@ -45,7 +46,7 @@ const works = [
   },
   {
     name: 'Wuling Air EV Android Auto',
-    url: 'https://github.com/fizray',
+    url: null,
     meta: '2026 · Hardware / Software Tinkering',
     summary:
       'Bringing wireless/wired Android Auto onto the 2022 Wuling Air EV Long Range head unit.',
@@ -77,14 +78,7 @@ const works = [
       </div>
     </div>
     <div class="header-actions">
-      <button
-        id="theme-toggle"
-        class="pill-btn theme-toggle"
-        type="button"
-        aria-label="Toggle theme"
-      >
-        ☾
-      </button>
+      <ThemeToggle />
       <a class="pill-btn" href="mailto:fiz@hrk.my.id">Email ↗</a>
     </div>
   </header>
@@ -147,9 +141,9 @@ const works = [
               <div class="post-row">
                 <div class="post-left">
                   <span class="lang-tag">[{post.data.lang}]</span>
-                  <a href={`/writing/${post.id}`}>{post.data.title}</a>
+                  <a href={writingPath(post.id)}>{post.data.title}</a>
                 </div>
-                <span class="post-date">{formatShortDate(post.data.date)}</span>
+                <span class="post-date">{formatUtcDate(post.data.date, 'short')}</span>
               </div>
             ))}
           </div>

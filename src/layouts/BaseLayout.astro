@@ -1,25 +1,58 @@
 ---
 import '@fontsource-variable/jetbrains-mono';
+import type { HtmlLang } from '../lib/writing';
 import '../styles/global.css';
 
-interface Props {
+type BaseProps = {
   title?: string;
   description?: string;
-}
+  lang?: HtmlLang;
+  canonical?: false;
+  noindex?: boolean;
+};
+
+type Props =
+  | (BaseProps & { ogType?: 'website' })
+  | (BaseProps & { ogType: 'article'; publishedTime: Date });
 
 const {
   title = 'Hafiz Rayan (@fizray)',
   description = 'Developer & infra/DevOps tinkerer in Magelang.',
+  lang = 'en',
+  canonical,
+  noindex = false,
+  ogType = 'website',
 } = Astro.props;
+
+const canonicalUrl =
+  canonical === false
+    ? null
+    : new URL(Astro.url.pathname, Astro.site ?? 'https://hrk.my.id').href;
+
+const publishedTime =
+  Astro.props.ogType === 'article' ? Astro.props.publishedTime : null;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:site_name" content="Hafiz Rayan" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {
+      publishedTime && (
+        <meta property="article:published_time" content={publishedTime.toISOString()} />
+      )
+    }
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -28,7 +61,10 @@ const {
     />
     <script is:inline>
       (() => {
-        const saved = localStorage.getItem('theme');
+        let saved = null;
+        try {
+          saved = localStorage.getItem('theme');
+        } catch {}
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         if (saved === 'dark' || (!saved && prefersDark)) {
           document.documentElement.classList.add('dark');
@@ -52,7 +88,9 @@ const {
         syncLabel();
         btn.addEventListener('click', () => {
           const isDark = document.documentElement.classList.toggle('dark');
-          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+          try {
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+          } catch {}
           syncLabel();
         });
       })();

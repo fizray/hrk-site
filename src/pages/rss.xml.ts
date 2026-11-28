@@ -1,11 +1,9 @@
 import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { getCollection } from 'astro:content';
+import { getPublishedWriting, writingPath } from '../lib/writing';
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection('writing', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
-  );
+  const posts = await getPublishedWriting();
 
   return rss({
     title: 'Hafiz Rayan — Writing',
@@ -15,7 +13,7 @@ export async function GET(context: APIContext) {
       title: `[${post.data.lang}] ${post.data.title}`,
       pubDate: post.data.date,
       description: post.data.summary,
-      link: `/writing/${post.id}/`,
+      link: writingPath(post.id),
     })),
   });
 }
