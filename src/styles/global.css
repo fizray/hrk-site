@@ -112,6 +112,7 @@ hr {
 
 .site-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -157,6 +158,14 @@ hr {
   align-items: center;
   gap: 0.5rem;
   flex-shrink: 0;
+}
+
+.header-links {
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: 100%;
+  gap: 1rem;
+  font-size: 0.85rem;
 }
 
 .pill-btn {
@@ -325,12 +334,6 @@ hr {
   gap: 0.75rem;
   font-size: 0.85rem;
   color: var(--text-muted);
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
 }
 
 .page-nav {

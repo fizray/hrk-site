@@ -47,6 +47,19 @@ const showArrow = (href: string) => /^(https?:\/\/|mailto:)/.test(href);
       <ThemeToggle />
       <a class="pill-btn" href={`mailto:${home.email}`}>Email ↗</a>
     </div>
+    <nav class="header-links" aria-label="Links">
+      {
+        home.links.map((link) => (
+          <a
+            href={link.href}
+            target={isHttpLink(link.href) ? '_blank' : undefined}
+            rel={isHttpLink(link.href) ? 'noreferrer' : undefined}
+          >
+            {link.label}{showArrow(link.href) ? ' ↗' : ''}
+          </a>
+        ))
+      }
+    </nav>
   </header>
 
   <section class="intro" aria-label="Intro">
@@ -119,23 +132,4 @@ const showArrow = (href: string) => /^(https?:\/\/|mailto:)/.test(href);
       ))}
     </ul>
   </section>
-
-  <hr />
-
-  <footer class="site-footer">
-    <nav class="footer-links" aria-label="Links">
-      {
-        home.links.map((link) => (
-          <a
-            href={link.href}
-            target={isHttpLink(link.href) ? '_blank' : undefined}
-            rel={isHttpLink(link.href) ? 'noreferrer' : undefined}
-          >
-            {link.label}{showArrow(link.href) ? ' ↗' : ''}
-          </a>
-        ))
-      }
-    </nav>
-    <span>© {new Date().getFullYear()} {home.name}</span>
-  </footer>
 </BaseLayout>
