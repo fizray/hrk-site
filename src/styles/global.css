@@ -190,24 +190,29 @@ hr {
   color: var(--text);
 }
 
-.tag {
+.intro code {
   display: inline-block;
   padding: 0.06rem 0.42rem;
   margin: 0 0.08rem;
   border-radius: 999px;
   border: 1px solid var(--pill-border);
   background: var(--pill-bg);
+  font-family: inherit;
   font-size: 0.84em;
   line-height: 1.45;
   vertical-align: baseline;
 }
 
-.muted {
+.intro p + p {
   color: var(--text-muted);
 }
 
-.strike {
+.intro del {
   text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.muted {
   color: var(--text-muted);
 }
 
