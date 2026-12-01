@@ -1,9 +1,9 @@
 import type { HtmlLang } from './writing';
 
 export const SITE_URL = 'https://hrk.my.id';
-export const SITE_NAME = 'Hafiz Rayan';
+export const SITE_NAME = 'Hafiz Rayan Kurniawan';
 export const AUTHOR_NAME = 'Hafiz Rayan Kurniawan';
-export const DEFAULT_TITLE = 'Hafiz Rayan — Developer & Infra Tinkerer';
+export const DEFAULT_TITLE = 'Hafiz Rayan Kurniawan — Developer & Infra Tinkerer';
 export const DEFAULT_DESCRIPTION = 'Developer & infra/DevOps tinkerer in Kota Magelang.';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;

@@ -1,10 +1,11 @@
 ---
 import PageNav from '../components/PageNav.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_NAME } from '../lib/seo';
 ---
 
 <BaseLayout
-  title="404 — Hafiz Rayan"
+  title={`404 — ${SITE_NAME}`}
   description="Page not found."
   canonical={false}
   noindex={true}
