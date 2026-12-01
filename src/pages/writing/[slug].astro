@@ -3,9 +3,16 @@ import { render } from 'astro:content';
 import PageNav from '../../components/PageNav.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
+  buildArticleJsonLd,
+  ogImagePathForWriting,
+  resolveSiteUrl,
+  SITE_NAME,
+} from '../../lib/seo';
+import {
   formatUtcDate,
   getPublishedWriting,
   toHtmlLang,
+  writingPath,
 } from '../../lib/writing';
 
 export async function getStaticPaths() {
@@ -20,14 +27,31 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 const formattedDate = formatUtcDate(post.data.date, 'full');
+const siteUrl = resolveSiteUrl(Astro.site);
+const htmlLang = toHtmlLang(post.data.lang);
+const ogImagePath = ogImagePathForWriting(post.id);
+const articleUrl = new URL(writingPath(post.id), siteUrl).href;
+const articleJsonLd = buildArticleJsonLd({
+  site: siteUrl,
+  articleUrl,
+  title: post.data.title,
+  description: post.data.summary,
+  publishedTime: post.data.date,
+  modifiedTime: post.data.updated,
+  lang: htmlLang,
+  imageUrl: new URL(ogImagePath, siteUrl).href,
+});
 ---
 
 <BaseLayout
-  title={`${post.data.title} — Hafiz Rayan`}
+  title={`${post.data.title} — ${SITE_NAME}`}
   description={post.data.summary}
-  lang={toHtmlLang(post.data.lang)}
+  lang={htmlLang}
   ogType="article"
   publishedTime={post.data.date}
+  modifiedTime={post.data.updated}
+  ogImage={{ path: ogImagePath, alt: post.data.title }}
+  jsonLd={articleJsonLd}
 >
   <PageNav />
 

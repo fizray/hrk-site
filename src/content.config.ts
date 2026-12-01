@@ -42,6 +42,7 @@ const writing = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
     lang: z.enum(['EN', 'ID']),
     summary: z.string(),
     draft: z.boolean().default(false),

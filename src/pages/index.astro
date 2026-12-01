@@ -3,6 +3,13 @@ import { getEntry, render } from 'astro:content';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import {
+  buildHomeJsonLd,
+  DEFAULT_DESCRIPTION,
+  DEFAULT_TITLE,
+  ogImagePathForHome,
+  resolveSiteUrl,
+} from '../lib/seo';
+import {
   formatUtcDate,
   getPublishedWriting,
   getUtcYear,
@@ -32,9 +39,25 @@ const years = Object.keys(postsByYear)
 
 const isHttpLink = (href: string) => /^https?:\/\//.test(href);
 const showArrow = (href: string) => /^(https?:\/\/|mailto:)/.test(href);
+
+const pageTitle = home.title ?? DEFAULT_TITLE;
+const pageDescription = home.description ?? DEFAULT_DESCRIPTION;
+const sameAs = home.links.map((link) => link.href).filter(isHttpLink);
+const homeJsonLd = buildHomeJsonLd({
+  site: resolveSiteUrl(Astro.site),
+  name: home.name,
+  description: pageDescription,
+  email: home.email,
+  sameAs,
+});
 ---
 
-<BaseLayout title={home.title} description={home.description}>
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  ogImage={{ path: ogImagePathForHome(), alt: pageTitle }}
+  jsonLd={homeJsonLd}
+>
   <header class="site-header">
     <div class="identity">
       <div class="avatar" aria-hidden="true">{home.avatar}</div>
@@ -53,7 +76,7 @@ const showArrow = (href: string) => /^(https?:\/\/|mailto:)/.test(href);
           <a
             href={link.href}
             target={isHttpLink(link.href) ? '_blank' : undefined}
-            rel={isHttpLink(link.href) ? 'noreferrer' : undefined}
+            rel={isHttpLink(link.href) ? 'me noreferrer' : undefined}
           >
             {link.label}{showArrow(link.href) ? ' ↗' : ''}
           </a>

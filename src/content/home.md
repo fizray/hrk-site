@@ -1,5 +1,5 @@
 ---
-title: "Hafiz Rayan"
+title: "Hafiz Rayan — Developer & Infra Tinkerer"
 description: "Developer & infra/DevOps tinkerer in Kota Magelang."
 name: "Hafiz Rayan Kurniawan"
 avatar: "HR"
